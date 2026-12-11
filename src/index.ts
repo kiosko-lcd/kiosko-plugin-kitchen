@@ -500,15 +500,18 @@ export default definePlugin({
   license: 'MIT',
   icon: 'chef-hat',
   permissions: { sources: [SESSIONS, WEATHER, CALLS] },
+  // Measured: `kiosko plugins check --resources` (Kiosko 0.2.30, 900 simulated seconds) 47.8 MB settled
+  // (peak 48.1), its paints 2.9 ms (median), a core 0.6 % busy at rest. The rush paints 6 frames a
+  // second while it plays: `cpu: 'medium'`, as the office's visit.
   resources: {
-    memoryMb: 30,
+    memoryMb: 60,
     cpu: 'medium',
     note: L(
-      'The kitchen of the moment and the cooks on duty, decoded (about 5 MB); the rush paints 6 frames a second while it plays.',
-      'La cocina del momento y los cocineros de turno, decodificados (unos 5 MB); la hora punta pinta 6 fotogramas por segundo mientras dura.',
-      'Die Küche des Moments und die Köche im Dienst, dekodiert (etwa 5 MB); die Stoßzeit malt 6 Bilder pro Sekunde, solange sie läuft.',
-      '當下的廚房和值班廚師的圖片（約 5 MB）；尖峰時段播放時每秒繪製 6 格。',
-      '当下的厨房和值班厨师的图片（约 5 MB）；高峰时段播放时每秒绘制 6 帧。',
+      'The kitchen of the moment and the cooks on duty, decoded (about 10 MB); the rush paints 6 frames a second while it plays.',
+      'La cocina del momento y los cocineros de turno, decodificados (unos 10 MB); la hora punta pinta 6 fotogramas por segundo mientras dura.',
+      'Die Küche des Moments und die Köche im Dienst, dekodiert (etwa 10 MB); die Stoßzeit malt 6 Bilder pro Sekunde, solange sie läuft.',
+      '當下的廚房和值班廚師的圖片（約 10 MB）；尖峰時段播放時每秒繪製 6 格。',
+      '当下的厨房和值班厨师的图片（约 10 MB）；高峰时段播放时每秒绘制 6 帧。',
     ),
   },
   requires: [SESSIONS, 'source-deps'],

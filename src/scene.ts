@@ -262,9 +262,9 @@ function paintFall(g: Graphics, input: SceneInput, tr: Transform, i: number): vo
   const fg = fallCanvas.getContext('2d');
   fg.globalCompositeOperation = 'source-over';
   fg.clearRect(0, 0, ww, wh);
-  const n = Math.round((rain > 0 ? 40 * rain : 30 * snow) * Math.max(0.6, tr.s));
+  const n = Math.round((rain > 0 ? 70 * rain : 40 * snow) * Math.max(0.6, tr.s));
   const step = i < 0 ? 0 : i;
-  fg.strokeStyle = input.lighting === 'day' ? 'rgba(220,230,245,0.8)' : 'rgba(170,190,220,0.7)';
+  fg.strokeStyle = input.lighting === 'day' ? 'rgba(80,100,135,0.75)' : 'rgba(170,190,220,0.7)';
   fg.fillStyle = 'rgba(245,248,255,0.9)';
   fg.lineWidth = Math.max(1, tr.s);
   for (let k = 0; k < n; k++) {
@@ -273,7 +273,7 @@ function paintFall(g: Graphics, input: SceneInput, tr: Transform, i: number): vo
       const y = (noise(k * 13 + 2) * wh + step * wh * 0.21) % wh;
       fg.beginPath();
       fg.moveTo(x0, y);
-      fg.lineTo(x0 - 2 * tr.s, y + 9 * tr.s);
+      fg.lineTo(x0 - 3 * tr.s, y + 14 * tr.s);
       fg.stroke();
     } else {
       const y = (noise(k * 13 + 2) * wh + step * wh * 0.05) % wh;
@@ -521,15 +521,18 @@ function paintSmoke(g: Graphics, cx: number, y: number, s: number, t: number, se
   g.beginPath();
   g.ellipse(cx, y - 5 * s, 4 * s, 7 * s, 0, 0, Math.PI * 2);
   g.fill();
-  for (let k = 0; k < 6; k++) {
-    const p = (k / 6 + t * 0.35) % 1;
-    const r = (6 + 16 * p) * s;
-    const x = cx + Math.sin(p * 5 + seed) * 10 * s + p * 14 * s;
-    const yy = y - p * 120 * s;
-    g.fillStyle = `rgba(78,78,84,${(0.75 * (1 - p * 0.8)).toFixed(3)})`;
+  for (let k = 0; k < 7; k++) {
+    const p = (k / 7 + t * 0.35) % 1;
+    const r = (7 + 20 * p) * s;
+    const x = cx + Math.sin(p * 5 + seed) * 6 * s + p * 26 * s;
+    const yy = y - 14 * s - p * 150 * s;
+    g.fillStyle = `rgba(58,58,64,${(0.82 * (1 - p * 0.75)).toFixed(3)})`;
     g.beginPath();
     g.arc(x, yy, r, 0, Math.PI * 2);
     g.fill();
+    g.strokeStyle = `rgba(150,150,156,${(0.6 * (1 - p)).toFixed(3)})`;
+    g.lineWidth = Math.max(1, s);
+    g.stroke();
   }
 }
 
@@ -1018,7 +1021,12 @@ export function paintScene(g: Graphics, box: Box, input: SceneInput): void {
   for (const f of figures) {
     if (f.cook?.activity !== 'smoke' || f.alpha <= 0) continue;
     const r = figureRect(tr, f);
-    paintSmoke(g, r.x + r.w * 0.82, r.y + r.h * 0.6, s, m ? t : 0.3, f.cook.slot);
+    paintSmoke(g, r.x + r.w * 0.86, r.y + r.h * 0.6, s, m ? t : 0.3, f.cook.slot);
+  }
+  // The night shift: the brigade in the same dim light as the closed kitchen.
+  if (input.lighting === 'closed') {
+    g.fillStyle = 'rgba(12,22,48,0.28)';
+    g.fillRect(box.x, box.y, box.w, box.h);
   }
   // Steam off the stockpot while the range works.
   if (atRange.length && i >= 0) {
@@ -1046,7 +1054,7 @@ export function paintScene(g: Graphics, box: Box, input: SceneInput): void {
     }
     if (chef) paintBubble(g, input, input.t(WORDS.oido), figureRect(tr, chef).x + figureRect(tr, chef).w / 2, figureRect(tr, chef).y - 2, L, box);
   }
-  if (rush && i >= 0 && chef) {
+  if (rush && i >= 0 && chef && m.t <= 0.8) {
     const calls = m.calls.length ? m.calls : [''];
     const call = calls[Math.floor(i / 12) % calls.length]!;
     const text = call ? input.t(WORDS.marching).replace('{p}', call) : input.t(WORDS.rush);
