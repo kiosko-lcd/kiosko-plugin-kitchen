@@ -1,0 +1,559 @@
+{
+  "manifest": 1,
+  "id": "kitchen",
+  "package": "kiosko-plugin-kitchen",
+  "name": {
+    "en": "Kitchen",
+    "es": "Cocina",
+    "de": "Küche",
+    "zh-Hant": "廚房",
+    "zh-Hans": "厨房"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Your AI agent sessions as a restaurant brigade in pixel art: what needs you comes to the pass and rings the bell. You are the head chef; a rush hour now and then.",
+    "es": "Tus sesiones de agentes IA como la brigada de un restaurante en pixel art: lo que te necesita sale al pase y toca la campanilla. Tú eres el chef; de vez en cuando, hora punta.",
+    "de": "Deine KI-Agenten-Sitzungen als Küchenbrigade in Pixel-Art: Was dich braucht, kommt an den Pass und läutet. Du bist der Chef; ab und zu Stoßzeit.",
+    "zh-Hant": "把 AI 代理工作階段變成像素風的廚房團隊：需要你的會到出餐口按鈴。你是主廚，偶爾來個尖峰時段。",
+    "zh-Hans": "把 AI 智能体会话变成像素风的厨房团队：需要你的会到出餐口按铃。你是主厨，偶尔来个高峰时段。"
+  },
+  "author": "Kiosko",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-kitchen#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-kitchen.git",
+  "icon": "chef-hat",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "agents"
+  ],
+  "tags": [
+    "agents",
+    "claude",
+    "codex",
+    "gemini",
+    "antigravity",
+    "pixel-art",
+    "scene",
+    "kitchen"
+  ],
+  "permissions": {
+    "sources": [
+      "agents/sessions",
+      "weather/current",
+      "calls/active"
+    ]
+  },
+  "riskyOptions": [],
+  "requires": [
+    {
+      "type": "agents/sessions",
+      "plugin": "agents"
+    }
+  ],
+  "capabilities": [
+    "source-deps"
+  ],
+  "kiosko": "0.2.17",
+  "optional": [
+    {
+      "type": "weather/current",
+      "plugin": "weather"
+    },
+    {
+      "type": "calls/active",
+      "plugin": "calls"
+    }
+  ],
+  "widgets": [
+    {
+      "type": "kitchen/kitchen",
+      "name": {
+        "en": "Kitchen",
+        "es": "Cocina",
+        "de": "Küche",
+        "zh-Hant": "廚房",
+        "zh-Hans": "厨房"
+      },
+      "description": {
+        "en": "Your AI agent sessions as a restaurant brigade in pixel art: cooks chop and sauté while they work; what needs you comes to the pass and rings the bell, its order on the rail with the time it has waited, the longest first. Finished plates go out to the dining room, a pan smokes on an API error, subagents are apprentices, and you are the head chef.",
+        "es": "Tus sesiones de agentes IA como la brigada de un restaurante en pixel art: los cocineros cortan y saltean mientras trabajan; lo que te necesita sale al pase y toca la campanilla, con su comanda en el riel y el tiempo que lleva esperando, la más antigua primero. Los platos terminados salen al comedor, una sartén humea si hay un error de API, los subagentes son pinches y tú eres el chef.",
+        "de": "Deine KI-Agenten-Sitzungen als Küchenbrigade in Pixel-Art: Köche schneiden und braten, während sie arbeiten; was dich braucht, kommt an den Pass und läutet die Glocke, sein Bon an der Leiste mit der Wartezeit, der älteste zuerst. Fertige Teller gehen in den Speisesaal, eine Pfanne raucht bei einem API-Fehler, Subagenten sind Lehrlinge und du bist der Chef.",
+        "zh-Hant": "把 AI 代理工作階段變成像素風的餐廳廚房團隊：工作時廚師切菜、翻炒；需要你的會到出餐口按鈴，單子掛在單軌上並顯示等了多久，最久的排最前。完成的菜送進餐廳，API 錯誤時鍋子冒煙，子代理是學徒，而你是主廚。",
+        "zh-Hans": "把 AI 智能体会话变成像素风的餐厅厨房团队：工作时厨师切菜、翻炒；需要你的会到出餐口按铃，单子挂在单轨上并显示等了多久，最久的排最前。完成的菜送进餐厅，API 错误时锅子冒烟，子智能体是学徒，而你是主厨。"
+      },
+      "icon": "chef-hat",
+      "category": "agents",
+      "tags": [
+        "agents",
+        "claude",
+        "codex",
+        "gemini",
+        "antigravity",
+        "pixel-art",
+        "scene",
+        "kitchen"
+      ],
+      "size": {
+        "min": {
+          "w": 160,
+          "h": 120
+        },
+        "preferred": {
+          "w": 1920,
+          "h": 462
+        }
+      },
+      "chrome": "bare",
+      "sources": [
+        "agents/sessions",
+        "weather/current",
+        "calls/active"
+      ],
+      "options": {
+        "default": {
+          "labels": "agent",
+          "you": "",
+          "service": "clock",
+          "showApprentices": true,
+          "showDishes": true,
+          "showWeather": true,
+          "showCalls": true,
+          "projects": [],
+          "agents": [],
+          "senior": "opus, fable, pro, ultra, max",
+          "junior": "haiku, mini, nano, lite, small, ollama, local, llama*, gemma*, phi*, *:*b"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "labels": {
+            "title": "Labels",
+            "description": "The project over each cook, and under it the agent or what it is doing. Whoever is at the pass always says what they want and for how long.",
+            "default": "agent",
+            "x-ui": {
+              "label": {
+                "en": "Labels",
+                "es": "Etiquetas",
+                "de": "Etiketten",
+                "zh-Hant": "標籤",
+                "zh-Hans": "标签"
+              },
+              "help": {
+                "en": "The project over each cook, and under it the agent or what it is doing. Whoever is at the pass always says what they want and for how long.",
+                "es": "El proyecto sobre cada cocinero y, debajo, el agente o lo que está haciendo. Quien está en el pase siempre dice qué quiere y desde hace cuánto.",
+                "de": "Das Projekt über jedem Koch und darunter der Agent oder was er gerade tut. Wer am Pass steht, sagt immer, was er will und seit wann.",
+                "zh-Hant": "每位廚師頭上顯示專案，下方是代理或正在做的事。站在出餐口的人一定會顯示要什麼、等了多久。",
+                "zh-Hans": "每位厨师头上显示项目，下方是智能体或正在做的事。站在出餐口的人一定会显示要什么、等了多久。"
+              },
+              "labels": {
+                "agent": {
+                  "en": "Project and agent",
+                  "es": "Proyecto y agente",
+                  "de": "Projekt und Agent",
+                  "zh-Hant": "專案與代理",
+                  "zh-Hans": "项目与智能体"
+                },
+                "state": {
+                  "en": "Project and what it is doing",
+                  "es": "Proyecto y qué hace",
+                  "de": "Projekt und was er tut",
+                  "zh-Hant": "專案與正在做的事",
+                  "zh-Hans": "项目与正在做的事"
+                },
+                "none": {
+                  "en": "None (privacy)",
+                  "es": "Ninguna (privacidad)",
+                  "de": "Keine (Privatsphäre)",
+                  "zh-Hant": "不顯示（隱私）",
+                  "zh-Hans": "不显示（隐私）"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "agent",
+              "state",
+              "none"
+            ]
+          },
+          "you": {
+            "title": "Your name at the pass",
+            "description": "Empty: \"Chef\".",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Your name at the pass",
+                "es": "Tu nombre en el pase",
+                "de": "Dein Name am Pass",
+                "zh-Hant": "你在出餐口的名牌",
+                "zh-Hans": "你在出餐口的名牌"
+              },
+              "help": {
+                "en": "Empty: \"Chef\".",
+                "es": "Vacío: «Chef».",
+                "de": "Leer: „Chef“.",
+                "zh-Hant": "留空：「主廚」。",
+                "zh-Hans": "留空：“主厨”。"
+              },
+              "placeholder": "Chef"
+            },
+            "type": "string",
+            "maxLength": 24
+          },
+          "service": {
+            "title": "Dining room",
+            "description": "By the clock: breakfast and lunch by day, dinner by lamplight from half past seven, closed from midnight. Or always the same.",
+            "default": "clock",
+            "x-ui": {
+              "label": {
+                "en": "Dining room",
+                "es": "Comedor",
+                "de": "Speisesaal",
+                "zh-Hant": "餐廳",
+                "zh-Hans": "餐厅"
+              },
+              "help": {
+                "en": "By the clock: breakfast and lunch by day, dinner by lamplight from half past seven, closed from midnight. Or always the same.",
+                "es": "Según la hora: desayunos y comidas de día, cenas con las lámparas desde las siete y media, cerrado desde medianoche. O siempre el mismo.",
+                "de": "Nach der Uhr: Frühstück und Mittag bei Tag, Abendessen bei Lampenlicht ab halb acht, ab Mitternacht geschlossen. Oder immer gleich.",
+                "zh-Hant": "依時間：白天是早餐與午餐，七點半起點燈供應晚餐，午夜後打烊。或固定同一種。",
+                "zh-Hans": "按时间：白天是早餐和午餐，七点半起点灯供应晚餐，午夜后打烊。或固定同一种。"
+              },
+              "labels": {
+                "clock": {
+                  "en": "By the clock",
+                  "es": "Según la hora",
+                  "de": "Nach der Uhr",
+                  "zh-Hant": "依時間",
+                  "zh-Hans": "按时间"
+                },
+                "lunch": {
+                  "en": "Always lunch",
+                  "es": "Siempre comidas",
+                  "de": "Immer Mittag",
+                  "zh-Hant": "永遠是午餐",
+                  "zh-Hans": "永远是午餐"
+                },
+                "dinner": {
+                  "en": "Always dinner",
+                  "es": "Siempre cenas",
+                  "de": "Immer Abendessen",
+                  "zh-Hant": "永遠是晚餐",
+                  "zh-Hans": "永远是晚餐"
+                },
+                "closed": {
+                  "en": "Always the night shift",
+                  "es": "Siempre turno de noche",
+                  "de": "Immer Nachtschicht",
+                  "zh-Hant": "永遠是夜班",
+                  "zh-Hans": "永远是夜班"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "clock",
+              "lunch",
+              "dinner",
+              "closed"
+            ]
+          },
+          "showApprentices": {
+            "title": "Subagents as apprentices",
+            "description": "Smaller cooks by a session while its subagents work (two at most, then \"+N\"). Only if the sessions say how many they have.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Subagents as apprentices",
+                "es": "Subagentes como pinches",
+                "de": "Subagenten als Lehrlinge",
+                "zh-Hant": "子代理當學徒",
+                "zh-Hans": "子智能体当学徒"
+              },
+              "help": {
+                "en": "Smaller cooks by a session while its subagents work (two at most, then \"+N\"). Only if the sessions say how many they have.",
+                "es": "Cocineros más pequeños junto a una sesión mientras trabajan sus subagentes (dos como mucho, luego «+N»). Solo si las sesiones dicen cuántos tienen.",
+                "de": "Kleinere Köche neben einer Sitzung, solange ihre Subagenten arbeiten (höchstens zwei, dann „+N“). Nur wenn die Sitzungen sagen, wie viele sie haben.",
+                "zh-Hant": "工作階段的子代理工作時，旁邊會出現較小的廚師（最多兩位，其餘顯示「+N」）。僅限工作階段有提供數量時。",
+                "zh-Hans": "会话的子智能体工作时，旁边会出现较小的厨师（最多两位，其余显示“+N”）。仅限会话提供了数量时。"
+              }
+            },
+            "type": "boolean"
+          },
+          "showDishes": {
+            "title": "Dirty plates and done orders",
+            "description": "A pile of plates by the sink for what the sessions cost (one for every 2 US dollars, at API prices) and orders on the spike for their tokens (one for every half a million).",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Dirty plates and done orders",
+                "es": "Platos sucios y comandas hechas",
+                "de": "Schmutzige Teller und erledigte Bons",
+                "zh-Hant": "髒盤子與完成的單",
+                "zh-Hans": "脏盘子与完成的单"
+              },
+              "help": {
+                "en": "A pile of plates by the sink for what the sessions cost (one for every 2 US dollars, at API prices) and orders on the spike for their tokens (one for every half a million).",
+                "es": "Una pila de platos junto al fregadero por lo que cuestan las sesiones (uno por cada 2 dólares, a precio de API) y comandas en el pincho por sus tokens (una por cada medio millón).",
+                "de": "Ein Tellerstapel an der Spüle für die Kosten der Sitzungen (einer je 2 US-Dollar, zu API-Preisen) und Bons auf dem Spieß für ihre Tokens (einer je halbe Million).",
+                "zh-Hant": "水槽邊的盤子代表工作階段的花費（依 API 價格每 2 美元一個），單據插上的單代表 token（每五十萬一張）。",
+                "zh-Hans": "水槽边的盘子代表会话的花费（按 API 价格每 2 美元一个），单据插上的单代表 token（每五十万一张）。"
+              }
+            },
+            "type": "boolean"
+          },
+          "showWeather": {
+            "title": "Weather in the window",
+            "description": "Clouds, rain and snow in the dining room’s street window, from the Weather plugin (if it is installed).",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Weather in the window",
+                "es": "El tiempo en la ventana",
+                "de": "Wetter im Fenster",
+                "zh-Hant": "窗外天氣",
+                "zh-Hans": "窗外天气"
+              },
+              "help": {
+                "en": "Clouds, rain and snow in the dining room’s street window, from the Weather plugin (if it is installed).",
+                "es": "Nubes, lluvia y nieve en la ventana del comedor, del plugin Tiempo (si está instalado).",
+                "de": "Wolken, Regen und Schnee im Straßenfenster des Speisesaals, vom Wetter-Plugin (falls installiert).",
+                "zh-Hant": "餐廳臨街窗戶裡的雲、雨、雪，取自「天氣」外掛（若已安裝）。",
+                "zh-Hans": "餐厅临街窗户里的云、雨、雪，取自“天气”插件（若已安装）。"
+              }
+            },
+            "type": "boolean"
+          },
+          "showCalls": {
+            "title": "You on the phone",
+            "description": "The head chef on the phone while you are in a call, from the Calls plugin (if it is installed).",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "You on the phone",
+                "es": "Tú al teléfono",
+                "de": "Du am Telefon",
+                "zh-Hant": "你在講電話",
+                "zh-Hans": "你在打电话"
+              },
+              "help": {
+                "en": "The head chef on the phone while you are in a call, from the Calls plugin (if it is installed).",
+                "es": "El chef al teléfono mientras estás en una llamada, del plugin Llamadas (si está instalado).",
+                "de": "Der Chef am Telefon, solange du in einem Anruf bist, vom Anrufe-Plugin (falls installiert).",
+                "zh-Hant": "你通話時，主廚會拿起電話，取自「通話」外掛（若已安裝）。",
+                "zh-Hans": "你通话时，主厨会拿起电话，取自“通话”插件（若已安装）。"
+              }
+            },
+            "type": "boolean"
+          },
+          "projects": {
+            "title": "Projects",
+            "description": "Which sessions come to the kitchen. Empty: all. Project, repository or folder names or patterns, comma-separated: * matches anything, a leading ! leaves out (web-app, acme-*, !scratch).",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Projects",
+                "es": "Proyectos",
+                "de": "Projekte",
+                "zh-Hant": "專案",
+                "zh-Hans": "项目"
+              },
+              "help": {
+                "en": "Which sessions come to the kitchen. Empty: all. Project, repository or folder names or patterns, comma-separated: * matches anything, a leading ! leaves out (web-app, acme-*, !scratch).",
+                "es": "Qué sesiones vienen a la cocina. Vacío: todas. Nombres o patrones de proyecto, repositorio o carpeta, separados por comas: * vale por cualquier cosa y un ! delante excluye (web-app, acme-*, !pruebas).",
+                "de": "Welche Sitzungen in die Küche kommen. Leer: alle. Namen oder Muster von Projekten, Repositorys oder Ordnern, durch Kommas getrennt: * passt auf alles, ein ! davor schließt aus (web-app, acme-*, !test).",
+                "zh-Hant": "哪些工作階段會進廚房。留空：全部。填入專案、儲存庫或資料夾的名稱或模式，以逗號分隔：* 代表任意字元，開頭加 ! 則排除（web-app, acme-*, !scratch）。",
+                "zh-Hans": "哪些会话会进厨房。留空：全部。填写项目、仓库或文件夹的名称或模式，用逗号分隔：* 匹配任意内容，开头加 ! 表示排除（web-app, acme-*, !scratch）。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "agents": {
+            "title": "Kinds of agent",
+            "description": "Which kinds of agent come to the kitchen, by the agents plugin’s id: claude, codex, gemini, agy, qwen, kimi, opencode… Empty: all; a leading ! leaves out (!gemini).",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Kinds of agent",
+                "es": "Tipos de agente",
+                "de": "Agentenarten",
+                "zh-Hant": "代理類型",
+                "zh-Hans": "智能体类型"
+              },
+              "help": {
+                "en": "Which kinds of agent come to the kitchen, by the agents plugin’s id: claude, codex, gemini, agy, qwen, kimi, opencode… Empty: all; a leading ! leaves out (!gemini).",
+                "es": "Qué tipos de agente vienen a la cocina, por el identificador del plugin de agentes: claude, codex, gemini, agy, qwen, kimi, opencode… Vacío: todos; un ! delante excluye (!gemini).",
+                "de": "Welche Agentenarten in die Küche kommen, nach der ID des Agenten-Plugins: claude, codex, gemini, agy, qwen, kimi, opencode… Leer: alle; ein ! davor schließt aus (!gemini).",
+                "zh-Hant": "哪些代理類型會進廚房，依代理外掛的 ID：claude、codex、gemini、agy、qwen、kimi、opencode……留空：全部；開頭加 ! 則排除（!gemini）。",
+                "zh-Hans": "哪些智能体类型会进厨房，按智能体插件的 ID：claude、codex、gemini、agy、qwen、kimi、opencode……留空：全部；开头加 ! 表示排除（!gemini）。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "senior": {
+            "title": "Tall toque: models",
+            "description": "Models whose cooks wear the tall pleated toque of an executive chef: words of the model’s name, or patterns with *. Comma-separated.",
+            "default": "opus, fable, pro, ultra, max",
+            "x-ui": {
+              "label": {
+                "en": "Tall toque: models",
+                "es": "Gorro alto: modelos",
+                "de": "Hohe Kochmütze: Modelle",
+                "zh-Hant": "高帽：模型",
+                "zh-Hans": "高帽：模型"
+              },
+              "help": {
+                "en": "Models whose cooks wear the tall pleated toque of an executive chef: words of the model’s name, or patterns with *. Comma-separated.",
+                "es": "Modelos cuyos cocineros llevan el gorro alto plisado de chef ejecutivo: palabras del nombre del modelo, o patrones con *. Separados por comas.",
+                "de": "Modelle, deren Köche die hohe Faltenmütze eines Küchenchefs tragen: Wörter des Modellnamens oder Muster mit *. Durch Kommas getrennt.",
+                "zh-Hant": "戴行政主廚高摺帽的模型：模型名稱中的字詞，或含 * 的模式，以逗號分隔。",
+                "zh-Hans": "戴行政主厨高褶帽的模型：模型名称中的词，或含 * 的模式，用逗号分隔。"
+              }
+            },
+            "type": "string"
+          },
+          "junior": {
+            "title": "Low cap: models",
+            "description": "Models whose cooks wear a low cap. The rest wear a cook’s toque.",
+            "default": "haiku, mini, nano, lite, small, ollama, local, llama*, gemma*, phi*, *:*b",
+            "x-ui": {
+              "label": {
+                "en": "Low cap: models",
+                "es": "Gorro bajo: modelos",
+                "de": "Flache Mütze: Modelle",
+                "zh-Hant": "矮帽：模型",
+                "zh-Hans": "矮帽：模型"
+              },
+              "help": {
+                "en": "Models whose cooks wear a low cap. The rest wear a cook’s toque.",
+                "es": "Modelos cuyos cocineros llevan un gorro bajo. Los demás, un gorro de cocinero.",
+                "de": "Modelle, deren Köche eine flache Mütze tragen. Die übrigen tragen eine Kochmütze.",
+                "zh-Hant": "戴矮帽的模型。其餘戴一般廚師帽。",
+                "zh-Hans": "戴矮帽的模型。其余戴普通厨师帽。"
+              }
+            },
+            "type": "string"
+          }
+        }
+      },
+      "screenshot": "docs/kitchen.png",
+      "animated": true,
+      "urgent": true
+    }
+  ],
+  "sources": [
+    {
+      "type": "kitchen/service",
+      "name": {
+        "en": "Today’s service",
+        "es": "El servicio de hoy",
+        "de": "Der heutige Service",
+        "zh-Hant": "今天的營業",
+        "zh-Hans": "今天的营业"
+      },
+      "description": {
+        "en": "Plates out today (turns finished), how many with a pull request, and how long your sessions waited for you at the pass, counted from the Agents plugin’s sessions and kept until the day ends.",
+        "es": "Platos servidos hoy (turnos terminados), cuántos con pull request y cuánto te esperaron tus sesiones en el pase, contado de las sesiones del plugin Agentes y guardado hasta que acaba el día.",
+        "de": "Heute servierte Teller (beendete Durchgänge), wie viele mit Pull-Request und wie lange deine Sitzungen am Pass auf dich gewartet haben, gezählt aus den Sitzungen des Agenten-Plugins und bis zum Tagesende gespeichert.",
+        "zh-Hant": "今天出了幾道菜（完成的回合）、幾道附拉取請求，以及你的工作階段在出餐口等了你多久，依「代理」外掛的工作階段計算，保留到當天結束。",
+        "zh-Hans": "今天出了几道菜（完成的回合）、几道附拉取请求，以及你的会话在出餐口等了你多久，按“智能体”插件的会话计算，保留到当天结束。"
+      },
+      "polled": true,
+      "intervalMs": 60000,
+      "reads": [
+        "agents/sessions"
+      ],
+      "options": null
+    }
+  ],
+  "interludes": [
+    {
+      "type": "kitchen/rush",
+      "name": {
+        "en": "Rush hour!",
+        "es": "¡Hora punta!",
+        "de": "Stoßzeit!",
+        "zh-Hant": "尖峰時段！",
+        "zh-Hans": "高峰时段！"
+      },
+      "description": {
+        "en": "Now and then, your kitchen full screen at full speed for half a minute: the real brigade of the moment at work, orders flying to the rail, the chef calling out dishes, and at the end the dining room’s applause and today’s service (plates out, how long they waited for you). Never while something waits for you at the pass. Set how often in the screen’s interludes.",
+        "es": "De vez en cuando, tu cocina a pantalla completa y a toda máquina durante medio minuto: la brigada real del momento trabajando, comandas volando al riel, el chef cantando platos y, al final, el aplauso del comedor y el servicio de hoy (platos servidos, cuánto te esperaron). Nunca mientras algo te espera en el pase. Cada cuánto se elige en los interludios de la pantalla.",
+        "de": "Ab und zu deine Küche im Vollbild auf Hochtouren für eine halbe Minute: die echte Brigade des Moments bei der Arbeit, Bons fliegen an die Leiste, der Chef ruft Gerichte aus, und am Ende Applaus aus dem Speisesaal und der heutige Service (servierte Teller, wie lange sie auf dich gewartet haben). Nie, während am Pass etwas auf dich wartet. Wie oft, stellst du in den Zwischenspielen des Bildschirms ein.",
+        "zh-Hant": "每隔一段時間，你的廚房全螢幕火力全開半分鐘：當下真實的廚房團隊在工作，單子飛上單軌，主廚喊菜，最後是餐廳的掌聲與今天的營業（出了幾道菜、等了你多久）。出餐口有事等你時絕不播放。多久一次在螢幕的插播設定中選擇。",
+        "zh-Hans": "每隔一段时间，你的厨房全屏火力全开半分钟：当下真实的厨房团队在工作，单子飞上单轨，主厨喊菜，最后是餐厅的掌声与今天的营业（出了几道菜、等了你多久）。出餐口有事等你时绝不播放。多久一次在屏幕的插播设置中选择。"
+      },
+      "icon": "chef-hat",
+      "fps": 6,
+      "preview": {
+        "video": "docs/rush.webm",
+        "poster": "docs/rush.jpg"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "kitchen",
+      "name": {
+        "en": "Kitchen",
+        "es": "Cocina",
+        "de": "Küche",
+        "zh-Hant": "廚房",
+        "zh-Hans": "厨房"
+      },
+      "icon": "chef-hat",
+      "widgets": [
+        "kitchen/kitchen"
+      ],
+      "layouts": [
+        "wide",
+        "square"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-kitchen/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-kitchen#readme"
+  },
+  "resources": {
+    "memoryMb": 60,
+    "cpu": "medium",
+    "note": {
+      "en": "The kitchen of the moment and the cooks on duty, decoded (about 10 MB); the rush paints 6 frames a second while it plays.",
+      "es": "La cocina del momento y los cocineros de turno, decodificados (unos 10 MB); la hora punta pinta 6 fotogramas por segundo mientras dura.",
+      "de": "Die Küche des Moments und die Köche im Dienst, dekodiert (etwa 10 MB); die Stoßzeit malt 6 Bilder pro Sekunde, solange sie läuft.",
+      "zh-Hant": "當下的廚房和值班廚師的圖片（約 10 MB）；尖峰時段播放時每秒繪製 6 格。",
+      "zh-Hans": "当下的厨房和值班厨师的图片（约 10 MB）；高峰时段播放时每秒绘制 6 帧。"
+    }
+  }
+}

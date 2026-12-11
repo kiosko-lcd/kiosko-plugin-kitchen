@@ -1,0 +1,26 @@
+kiosko-plugin-kitchen
+Copyright (c) 2026 Loksly. MIT licence (see LICENSE).
+
+Pictures (assets/)
+  The kitchen (at lunch, at dinner and closed at night), the sixteen cooks
+  in their seven poses, the head chef and the waiter were generated with
+  AI: Google Gemini's image model (Nano Banana 3), from prompts written for
+  this plugin (scripts/art/), then cut, scaled and reduced to a palette by
+  scripts/prepare-art.py. No other artwork was used, and none was given to
+  the model as a reference: the later sheets took the first one as a
+  reference for the style only.
+  Everything else on screen (the toques and their colours, flames, smoke,
+  steam, plates, the bell, the orders on the rail, the dirty plates and
+  the spike, the rain and the clouds in the window, the applause, labels
+  and the ticket of small screens) is drawn by the code.
+
+Weather
+  The weather in the window comes from the Weather plugin
+  (kiosko-plugin-weather), which reads Open-Meteo.com: weather data by
+  Open-Meteo.com, under Creative Commons Attribution 4.0
+  (https://open-meteo.com/). This plugin asks Open-Meteo for nothing
+  itself.
+
+Sample data
+  The sessions of the demo, the pictures in docs/ and the demo video are
+  made up: invented projects and folders, no real sessions.
