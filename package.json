@@ -1,0 +1,89 @@
+{
+  "name": "kiosko-plugin-kitchen",
+  "version": "0.1.0",
+  "description": "Your AI agent sessions as the brigade of a restaurant kitchen in pixel art: cooks chop and sauté while they work, what needs you comes to the pass and rings the bell, its order hanging on the rail with the time it has waited, the longest first. Finished plates go out to the dining room, a pan smokes on an API error, subagents are apprentices, and you are the head chef at the pass.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Loksly <info@kioskolcd.dev> (https://kioskolcd.dev)",
+  "keywords": [
+    "kiosko",
+    "kiosko-plugin",
+    "lcd",
+    "widgets",
+    "scene",
+    "agents",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "pixel-art",
+    "kitchen"
+  ],
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-kitchen#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kiosko-lcd/kiosko-plugin-kitchen.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kiosko-lcd/kiosko-plugin-kitchen/issues"
+  },
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "kiosko": {
+    "plugin": "./dist/index.js",
+    "id": "kitchen",
+    "sdk": "^0.2.0",
+    "requires": [
+      "agents/sessions",
+      "source-deps"
+    ],
+    "optional": [
+      "weather/current",
+      "calls/active"
+    ],
+    "languages": [
+      "en",
+      "es",
+      "de",
+      "zh-Hant",
+      "zh-Hans"
+    ],
+    "manifest": "./kiosko-manifest.json"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "docs/kitchen.png",
+    "docs/rush.webm",
+    "docs/rush.jpg",
+    "kiosko-manifest.json",
+    "README.md",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-concurrency=2 \"src/**/*.test.ts\"",
+    "check": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@kiosko/sdk": "^0.2.0"
+  },
+  "devDependencies": {
+    "@kiosko/sdk": "^0.2.29",
+    "@loksly/agent-sessions": "^0.2.29",
+    "@loksly/lcd-canvas-kit": "^0.2.0",
+    "@napi-rs/canvas": "^1.0.10",
+    "@types/node": "^24.0.0",
+    "dejavu-fonts-ttf": "^2.37.3",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}
