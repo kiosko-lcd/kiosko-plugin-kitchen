@@ -1,5 +1,6 @@
 import { before, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { renderWidget, widgetState } from '@kiosko/sdk/testing';
 import { createBaseContext, themeById } from '@kiosko/sdk';
@@ -91,7 +92,8 @@ test('the rush: the real kitchen of the moment, never while something waits for 
 
 test('the plugin declares what it reads', () => {
   assert.deepEqual([...plugin.permissions!.sources!].sort(), ['agents/sessions', 'calls/active', 'weather/current']);
-  assert.equal(plugin.version, '0.1.0');
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string };
+  assert.equal(plugin.version, pkg.version);
 });
 
 test('the waiter stays in the dining room and behind those in front: in every frame of the rush and of an «oído»', async () => {
