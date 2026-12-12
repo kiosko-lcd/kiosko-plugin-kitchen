@@ -829,7 +829,7 @@ export function paintTicket(g: Graphics, box: Box, input: SceneInput): void {
     const name = input.labels === 'none' ? lookOf(first.session.provider).name : first.session.project || lookOf(first.session.provider).name;
     const room = bottom - top;
     const nf = { size: Math.round(room * 0.36), family: theme.fonts.sansBold, color: text };
-    const ns = kit.fitSize(g, name, w - pad * 2, nf, Math.max(9, Math.round(room * 0.16)));
+    const ns = kit.fitSize(g, name, w - pad * 2, nf, Math.max(9, Math.round(room * 0.08)));
     kit.drawTracked(g, kit.truncate(g, name, w - pad * 2, { ...nf, size: ns }), x + pad, top + ns, { ...nf, size: ns });
     const time = t(WORDS.waited).replace('{t}', fmt.duration(Math.max(0, now - first.session.since)));
     const tf = { size: Math.round(room * 0.24), family: theme.fonts.sansBold, color: ink ? text : '#b3261e' };
