@@ -69,7 +69,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test --test-concurrency=2 \"src/**/*.test.ts\"",
+    "test": "node --conditions=source --test --test-concurrency=2 \"src/**/*.test.ts\"",
     "check": "tsc -p tsconfig.json",
     "prepublishOnly": "npm run build"
   },
