@@ -370,7 +370,10 @@ export function figuresOf(input: Pick<SceneInput, 'brigade' | 'motion' | 'lighti
     }
     out.push({ id: '~waiter', who: { kind: 'waiter' }, pose: wpose, x: wx, floor: WAITER.floor, scale: WAITER.scale, alpha: 1, flip, lift: 0, cook: null, apprentice: false });
   }
-  return out;
+  // Painted back to front: whoever stands further back (feet higher up) goes first, so the
+  // waiter in the dining room passes behind you and the brigade, never over them.
+  // (The sort is stable: the same depth keeps the order above.)
+  return out.sort((a, b) => a.floor - b.floor);
 }
 
 /** Where a figure is on the panel (its sprite's box). */

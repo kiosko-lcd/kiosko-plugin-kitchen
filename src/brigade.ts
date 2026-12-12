@@ -45,8 +45,15 @@ export const PASS = [1470, 1398, 1326, 1254] as const;
 export const REST = [232, 128] as const;
 /** You, the head chef, at the end of the pass (facing it). */
 export const CHEF = { x: 1592 } as const;
-/** The waiter, in the dining room (smaller: further back). */
-export const WAITER = { x: 1830, floor: 386, scale: 0.78, from: 1540 } as const;
+/**
+ * The waiter, in the dining room (smaller: further back). It comes for plates to
+ * the end of the pass on the dining room's side (`from`): right of the wooden
+ * pillar that ends the pass (x ≈ 1530 in the picture), with room for its widest
+ * pose, so it never walks out of the counter or the pillar.
+ */
+export const WAITER = { x: 1830, floor: 386, scale: 0.78, from: 1590 } as const;
+/** Where the dining room's opening starts: nothing of the waiter goes left of it. */
+export const DINING_EDGE = 1530;
 /** Where "+N" goes for each place. */
 export const OVERFLOW_AT = { station: 1040, pass: 1200, rest: 300 } as const;
 /** The burners on the range (their flames), and the top of the counters. */

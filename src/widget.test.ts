@@ -93,3 +93,24 @@ test('the plugin declares what it reads', () => {
   assert.deepEqual([...plugin.permissions!.sources!].sort(), ['agents/sessions', 'calls/active', 'weather/current']);
   assert.equal(plugin.version, '0.1.0');
 });
+
+test('the waiter stays in the dining room and behind those in front: in every frame of the rush and of an «oído»', async () => {
+  const { layoutBrigade, DINING_EDGE } = await import('./brigade.ts');
+  const { figuresOf, figureRect } = await import('./scene.ts');
+  const { patternsOf, DEFAULT_JUNIOR, DEFAULT_SENIOR } = await import('./rank.ts');
+  const brigade = layoutBrigade(demoSessions(NOW), { now: NOW, zombieMs: 15 * 60_000, people: 16, ranks: { senior: patternsOf(DEFAULT_SENIOR), junior: patternsOf(DEFAULT_JUNIOR) }, apprentices: true });
+  const motions = [
+    ...Array.from({ length: 48 }, (_, i) => ({ kind: 'rush' as const, t: 0.3, i, fps: 6, calls: [] })),
+    ...Array.from({ length: 20 }, (_, i) => ({ kind: 'oido' as const, t: i / 19, i })),
+  ];
+  for (const motion of motions) {
+    const figures = figuresOf({ brigade, motion, lighting: 'day', chef: 'calm', oido: [] });
+    // Back to front: nobody painted after someone who stands in front of them.
+    for (let k = 1; k < figures.length; k++) assert.ok(figures[k]!.floor >= figures[k - 1]!.floor, `${motion.kind} ${motion.i}: ${figures[k]!.id} after ${figures[k - 1]!.id}`);
+    const waiter = figures.find((f) => f.id === '~waiter')!;
+    const chef = figures.findIndex((f) => f.id === '~chef');
+    assert.ok(figures.indexOf(waiter) < chef, `${motion.kind} ${motion.i}: the waiter painted over you`);
+    const r = figureRect({ s: 1, ox: 0, oy: 0, part: false }, waiter);
+    assert.ok(r.x >= DINING_EDGE, `${motion.kind} ${motion.i}: the waiter reaches x=${r.x}, into the pillar or the pass (from ${DINING_EDGE})`);
+  }
+});
