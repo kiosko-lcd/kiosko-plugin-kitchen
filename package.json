@@ -1,6 +1,6 @@
 {
   "name": "kiosko-plugin-kitchen",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Your AI agent sessions as the brigade of a restaurant kitchen in pixel art: cooks chop and sauté while they work, what needs you comes to the pass and rings the bell, its order hanging on the rail with the time it has waited, the longest first. Finished plates go out to the dining room, a pan smokes on an API error, subagents are apprentices, and you are the head chef at the pass.",
   "type": "module",
   "license": "MIT",

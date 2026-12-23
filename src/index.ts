@@ -499,6 +499,8 @@ export default definePlugin({
   author: 'Kiosko',
   license: 'MIT',
   icon: 'chef-hat',
+  // A scene too, besides its widget's own category: the store lists it under both.
+  category: 'scene',
   permissions: { sources: [SESSIONS, WEATHER, CALLS] },
   // Measured: `kiosko plugins check --resources` (Kiosko 0.2.30, 900 simulated seconds) 47.8 MB settled
   // (peak 48.1), its paints 2.9 ms (median), a core 0.6 % busy at rest. The rush paints 6 frames a
